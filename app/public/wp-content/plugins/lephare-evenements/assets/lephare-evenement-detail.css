@@ -1,0 +1,543 @@
+/*
+ * LePhare – Page de détail d'un événement – v3.13.0
+ *
+ * Chargé uniquement sur la page d'un événement (modele-evenement.php), après lephare-evenements.css
+ * dont il réutilise les boutons et les icônes. Mêmes couleurs : palette globale Kadence.
+ */
+
+.lph-detail {
+	--lph-police: var(--global-heading-font-family, "Jost"), sans-serif;
+	--lph-texte: var(--global-body-font-family, "Jost"), sans-serif;
+	--lph-rayon: 16px;
+	--lph-ombre: 0 1px 2px rgba(7, 27, 56, 0.04), 0 8px 24px rgba(7, 27, 56, 0.07);
+	--lph-transition: 0.3s cubic-bezier(0.2, 0.65, 0.3, 1);
+	--lph-vert-clair: color-mix(in srgb, var(--global-palette11, #13612e) 60%, #fff); /* sur bleu nuit : 5,8:1 */
+	font-family: var(--lph-texte);
+	color: var(--global-palette5, #374352);
+	background: var(--global-palette9, #fff);
+}
+
+/* Kadence ajoute une marge au-dessus et en dessous du contenu : l'en-tête touche le menu */
+.content-area.lph-detail {
+	margin: 0;
+}
+
+.lph-detail__cadre {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1290px;
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+
+.lph-detail p,
+.lph-detail dl,
+.lph-detail dd {
+	margin: 0;
+}
+
+/* En-tête bleu nuit */
+.lph-detail__tete {
+	padding-block: clamp(32px, 5vw, 56px) clamp(40px, 6vw, 72px);
+	color: var(--global-palette9, #fff);
+	background: linear-gradient(120deg, var(--global-palette3, #071b38), var(--global-palette4, #0e2341));
+}
+
+/* Photo de l'événement en fond, sous un voile bleu nuit assez dense pour garder le texte lisible */
+.lph-detail__tete--photo {
+	position: relative;
+	overflow: hidden;
+}
+
+.lph-detail__tete--photo::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: rgba(7, 27, 56, 0.88);
+}
+
+.lph-detail__tete--photo .lph-detail__cadre {
+	position: relative;
+	z-index: 2;
+}
+
+.lph-detail__tete--photo .lph-detail__surtitre {
+	color: color-mix(in srgb, var(--global-palette11, #13612e) 45%, #fff);
+}
+
+.lph-detail__tete .lph-detail__fond {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (min-width: 1025px) {
+	.lph-detail__tete--photo::before {
+		background: linear-gradient(100deg, rgba(7, 27, 56, 0.92) 0%, rgba(7, 27, 56, 0.88) 55%, rgba(7, 27, 56, 0.5) 100%);
+	}
+}
+
+.lph-detail__retour a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	font-weight: 500;
+	color: var(--global-palette9, #fff);
+	text-decoration: none;
+}
+
+.lph-detail__retour .lph-icone {
+	color: currentColor;
+}
+
+.lph-detail__retour a:hover {
+	color: var(--global-palette9, #fff);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.lph-detail .lph-detail__surtitre {
+	margin-top: 24px;
+	font-family: var(--lph-police);
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--lph-vert-clair);
+}
+
+.lph-detail .lph-detail__titre {
+	max-width: 24ch;
+	margin: 12px 0 20px;
+	font-family: var(--lph-police);
+	font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+	font-weight: 600;
+	line-height: 1.12;
+	overflow-wrap: break-word;
+	text-wrap: balance;
+	color: var(--global-palette9, #fff);
+}
+
+.lph-detail__statut {
+	display: inline-block;
+	padding: 6px 16px;
+	font-family: var(--lph-police);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--global-palette3, #071b38);
+	background: var(--global-palette9, #fff);
+	border-radius: 999px;
+}
+
+.lph-detail__statut--a-venir {
+	color: var(--global-palette9, #fff);
+	background: color-mix(in srgb, var(--global-palette11, #13612e) 88%, #fff); /* 5,6:1 */
+}
+
+.lph-detail .lph-detail__raison {
+	max-width: 65ch;
+	margin-top: 16px;
+}
+
+/* Corps : texte + carte d'informations */
+.lph-detail__corps {
+	display: grid;
+	gap: 40px;
+	padding-block: clamp(32px, 5vw, 64px);
+}
+
+@media (min-width: 1025px) {
+	.lph-detail__corps {
+		grid-template-columns: minmax(0, 1fr) 360px;
+		gap: 56px;
+		align-items: start;
+	}
+
+	/* La carte est placée avant le texte dans le HTML : date et lieu d'abord sur téléphone */
+	.lph-detail__infos {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	.lph-detail__principal {
+		grid-row: 1;
+		grid-column: 1;
+	}
+}
+
+.lph-detail__principal {
+	min-width: 0;
+}
+
+/* Image entière, jamais recadrée : c'est parfois une affiche */
+.lph-detail__image img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 80vh;
+	border-radius: var(--lph-rayon);
+}
+
+.lph-detail__image + .lph-detail__texte {
+	margin-top: 32px;
+}
+
+.lph-detail__texte {
+	max-width: 70ch;
+	font-size: 1.125rem;
+	line-height: 1.7;
+	overflow-wrap: break-word;
+}
+
+.lph-detail .lph-detail__texte p {
+	margin-bottom: 1.2em;
+}
+
+.lph-detail .lph-detail__texte > :last-child {
+	margin-bottom: 0;
+}
+
+/* Carte « Informations pratiques » */
+.lph-detail__infos {
+	padding: 28px;
+	background: var(--global-palette9, #fff);
+	border: 1px solid var(--global-palette7, #dadde4);
+	border-radius: var(--lph-rayon);
+	box-shadow: var(--lph-ombre);
+}
+
+.lph-detail .lph-detail__infos-titre {
+	margin: 0 0 20px;
+	font-family: var(--lph-police);
+	font-size: 1.375rem;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--global-palette3, #071b38);
+}
+
+.lph-detail__liste {
+	display: grid;
+	gap: 18px;
+}
+
+.lph-detail__info {
+	position: relative;
+	min-height: 40px;
+	padding-left: 54px;
+}
+
+.lph-detail__info .lph-icone {
+	position: absolute;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	width: 40px;
+	height: 40px;
+	padding: 10px;
+	background: color-mix(in srgb, var(--global-palette11, #13612e) 10%, #fff);
+	border-radius: 50%;
+}
+
+.lph-detail__info dt {
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--global-palette5, #374352);
+}
+
+.lph-detail__info dd {
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: break-word;
+	color: var(--global-palette3, #071b38);
+}
+
+.lph-detail__precision {
+	display: block;
+	font-weight: 400;
+	color: var(--global-palette5, #374352);
+}
+
+.lph-detail__actions {
+	display: grid;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.lph-detail__actions a {
+	align-self: auto;
+	justify-content: center;
+}
+
+/* Partage */
+.lph-partage {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--global-palette7, #dadde4);
+}
+
+.lph-detail .lph-partage__titre {
+	margin-bottom: 12px;
+	font-weight: 600;
+	color: var(--global-palette3, #071b38);
+}
+
+.lph-partage__liens {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+	gap: 8px;
+}
+
+.lph-detail .lph-partage__lien {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	padding: 8px 2px;
+	font-family: var(--lph-police);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	color: var(--global-palette3, #071b38);
+	background: none;
+	border: 0;
+	border-radius: 12px;
+	box-shadow: none;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.lph-detail .lph-partage__lien[hidden] {
+	display: none;
+}
+
+.lph-detail .lph-partage__lien:hover {
+	color: var(--global-palette3, #071b38);
+	background: var(--global-palette8, #edeff3);
+}
+
+.lph-partage__icone {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	color: var(--global-palette3, #071b38);
+	background: var(--global-palette8, #edeff3);
+	border-radius: 50%;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lph-partage__lien:hover .lph-partage__icone {
+	transform: translateY(-2px);
+}
+
+.lph-partage__icone > svg {
+	grid-area: 1 / 1;
+	width: 22px;
+	height: 22px;
+	color: inherit;
+}
+
+/* Couleurs officielles des marques */
+.lph-partage__lien--whatsapp .lph-partage__icone {
+	color: #fff;
+	background: #25d366;
+}
+
+.lph-partage__icone > .lph-logo--whatsapp {
+	width: 28px;
+	height: 28px;
+}
+
+.lph-partage__lien--facebook .lph-partage__icone {
+	color: #0866ff;
+	background: #fff;
+}
+
+.lph-partage__icone > .lph-logo--facebook {
+	width: 48px;
+	height: 48px;
+}
+
+/* Lien copié : la chaîne devient une coche */
+[data-lph-copier] svg + svg,
+[data-lph-copier].lph-copie svg:first-child {
+	visibility: hidden;
+}
+
+[data-lph-copier].lph-copie svg + svg {
+	visibility: visible;
+}
+
+.lph-copie .lph-partage__icone {
+	color: #fff;
+	background: color-mix(in srgb, var(--global-palette11, #13612e) 88%, #fff);
+}
+
+.lph-detail .lph-partage__message:not(:empty) {
+	margin-top: 10px;
+	font-size: 0.9375rem;
+}
+
+/* Autres événements : mêmes cartes que la page Événements */
+.lph-detail__autres {
+	padding-block: clamp(40px, 6vw, 72px);
+	background: var(--global-palette8, #edeff3);
+}
+
+/* « single-content » (styles des cartes) apporte une marge Kadence qui décalerait la section */
+.lph-detail__autres .lph-detail__cadre {
+	margin: 0 auto;
+}
+
+.lph-detail .lph-detail__autres-titre {
+	margin: 0 0 28px;
+	font-family: var(--lph-police);
+	font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--global-palette3, #071b38);
+}
+
+/* Tablette et téléphone : la photo tout en haut, puis une feuille blanche qui la recouvre légèrement.
+ * L'image de l'en-tête sert de photo ; celle du corps, identique, est masquée. */
+.lph-detail__tuile {
+	display: none;
+}
+
+@media (max-width: 1024px) {
+	.lph-detail__tete--photo {
+		padding: 0;
+		color: var(--global-palette5, #374352);
+		background: var(--global-palette9, #fff);
+	}
+
+	.lph-detail__tete--photo::before {
+		content: none;
+	}
+
+	.lph-detail__tete--photo .lph-detail__fond {
+		position: static;
+		display: block;
+		height: auto;
+		max-height: 70svh;
+	}
+
+	/* Retour : pastille blanche posée sur la photo */
+	.lph-detail__tete--photo .lph-detail__haut {
+		position: absolute;
+		top: 16px;
+		left: 0;
+		z-index: 3;
+	}
+
+	.lph-detail__tete--photo .lph-detail__retour a {
+		padding: 0 18px 0 14px;
+		font-weight: 600;
+		color: var(--global-palette3, #071b38);
+		background: var(--global-palette9, #fff);
+		border-radius: 999px;
+		box-shadow: 0 4px 16px rgba(7, 27, 56, 0.25);
+	}
+
+	.lph-detail__tete--photo .lph-detail__retour a:focus-visible {
+		outline-color: var(--global-palette3, #071b38);
+	}
+
+	.lph-detail__tete--photo .lph-detail__intro {
+		max-width: none;
+		margin-top: -28px;
+		padding-top: 28px;
+		background: var(--global-palette9, #fff);
+		border-radius: 28px 28px 0 0;
+	}
+
+	.lph-detail__tete--photo .lph-detail__surtitre {
+		margin-top: 0;
+		color: var(--global-palette11, #13612e);
+	}
+
+	.lph-detail__tete--photo .lph-detail__titre {
+		margin: 6px 0 14px;
+		color: var(--global-palette3, #071b38);
+	}
+
+	.lph-detail__tete--photo .lph-detail__statut:not(.lph-detail__statut--a-venir) {
+		background: var(--global-palette8, #edeff3);
+	}
+
+	/* Date : la même tuile que sur les cartes, à cheval sur la photo et la feuille */
+	.lph-detail .lph-detail__tete--photo .lph-detail__tuile {
+		position: absolute;
+		top: -30px;
+		right: 24px;
+		display: block;
+		padding: 10px 14px;
+		background: var(--global-palette9, #fff);
+		border-radius: 12px;
+		box-shadow: 0 6px 20px rgba(7, 27, 56, 0.2);
+	}
+
+	.lph-detail__tete--photo + .lph-detail__corps {
+		gap: 28px;
+		padding-top: 24px;
+	}
+
+	.lph-detail__tete--photo + .lph-detail__corps .lph-detail__image {
+		display: none;
+	}
+
+	.lph-detail__image + .lph-detail__texte {
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.lph-detail__cadre {
+		padding-inline: 16px;
+	}
+
+	.lph-detail .lph-detail__titre {
+		font-size: 1.75rem;
+		line-height: 1.15;
+	}
+
+	.lph-detail .lph-detail__tete--photo .lph-detail__tuile {
+		right: 16px;
+	}
+
+	.lph-detail__infos {
+		padding: 20px;
+	}
+
+	.lph-detail__texte {
+		font-size: 1.0625rem;
+	}
+}
+
+/* Focus clavier */
+.lph-detail__actions a:focus-visible,
+.lph-partage__lien:focus-visible {
+	outline: 3px solid var(--global-palette3, #071b38);
+	outline-offset: 3px;
+}
+
+.lph-detail__retour a:focus-visible {
+	outline: 3px solid var(--global-palette9, #fff);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lph-detail .lph-partage__lien,
+	.lph-partage__icone {
+		transition: none;
+	}
+}

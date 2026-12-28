@@ -22,7 +22,7 @@
 	--lpg-sauge-pale: #a9d2b8;
 	--lpg-filet: var(--global-palette7, #dadde4);
 	--lpg-doux: #f5f6f8;
-	--lpg-fond-section: #eef2f6;
+	--lpg-fond-section: var(--global-palette8, #edeff3);
 	--lpg-rayon: 16px;
 	--lpg-gouttiere: 24px;
 	--lpg-police: var(--global-body-font-family, "Jost"), "Jost", sans-serif;
@@ -31,7 +31,7 @@
 	--lpg-f-texte: var(--lpg-texte);
 	--lpg-f-actif: var(--lpg-encre);
 	--lpg-f-actif-texte: #fff;
-	--lpg-f-pastille: var(--lpg-sauge-pale);
+	--lpg-f-pastille: #fff;
 	--lpg-f-etiquette: var(--lpg-vert);
 	--lpg-f-rayon: 16px;
 	font-family: var(--lpg-police);
@@ -68,7 +68,7 @@
 .lpg-cadre {
 	box-sizing: border-box;
 	width: 100%;
-	max-width: calc(1200px + 2 * var(--lpg-gouttiere));
+	max-width: calc(1242px + 2 * var(--lpg-gouttiere));
 	margin-right: auto;
 	margin-left: auto;
 	padding-right: var(--lpg-gouttiere);
@@ -168,10 +168,10 @@
 
 .lpg .lpg-hero .lpg-surtitre,
 .lpg .lpg-hero .lpg-surtitre a {
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 20px;
-	color: var(--lpg-sauge-pale);          /* sur bleu marine : 10:1 */
+	color: var(--lpg-sauge);               /* sur bleu marine : 7,5:1 */
 	text-decoration: none;
 }
 
@@ -179,32 +179,20 @@
 .lpg .lpg-hero .lpg-surtitre a {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 4px 12px 4px 10px;
-	background: rgba(127, 184, 148, 0.16);
-	border-radius: 999px;
-}
-
-.lpg .lpg-hero p.lpg-surtitre:not(:has(a))::before,
-.lpg .lpg-hero .lpg-surtitre a::before {
-	content: "";
-	width: 6px;
-	height: 6px;
-	background: var(--lpg-sauge);
-	border-radius: 50%;
+	gap: 12px;
 }
 
 .lpg .lpg-hero h1.lpg-hero__titre {
-	font-size: 56px;
+	font-size: 64px;
 	font-weight: 600;
-	line-height: 64px;
+	line-height: 72px;
 	letter-spacing: -0.02em;
 	color: #fff;
 }
 
 .lpg .lpg-hero--album h1.lpg-hero__titre {
-	font-size: 46px;
-	line-height: 54px;
+	font-size: 48px;
+	line-height: 56px;
 }
 
 .lpg .lpg-hero p.lpg-hero__intro {
@@ -272,28 +260,18 @@
 .lpg p.lpg-tete__surtitre {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	font-size: 13px;
+	gap: 12px;
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 20px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--lpg-vert);
 }
 
-.lpg p.lpg-tete__surtitre::before {
-	content: "";
-	width: 28px;
-	height: 2px;
-	background: var(--lpg-sauge);
-	border-radius: 2px;
-}
-
 .lpg h2.lpg-tete__titre {
-	font-size: 32px;
+	font-size: 40px;
 	font-weight: 600;
-	line-height: 40px;
-	letter-spacing: -0.01em;
+	line-height: 48px;
+	letter-spacing: -0.015em;
 	color: var(--lpg-encre);
 }
 
@@ -351,13 +329,13 @@
 	min-height: 44px;
 	padding: 0 14px 0 18px;
 	font-size: 15px;
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 20px;
 	white-space: nowrap;
 	color: var(--lpg-f-texte);
 	text-decoration: none;
 	background: transparent;
-	border-radius: calc(var(--lpg-f-rayon) - 5px);
+	border-radius: 999px;
 	transition: color var(--lpg-transition), background-color var(--lpg-transition), box-shadow var(--lpg-transition);
 }
 
@@ -455,8 +433,6 @@
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 16px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--lpg-f-etiquette);
 }
 
@@ -623,10 +599,6 @@
 	max-width: none;
 	object-fit: cover;
 	transition: transform 0.4s ease;
-}
-
-.lpg .lpg-carte__inner:hover .lpg-carte__media img {
-	transform: scale(1.03);
 }
 
 .lpg .lpg-carte__nb {
@@ -836,10 +808,6 @@
 	transition: transform 0.4s ease;
 }
 
-.lpg a.lpg-vignette:hover img {
-	transform: scale(1.03);
-}
-
 .lpg a.lpg-vignette:focus-visible {
 	outline: 3px solid var(--lpg-encre);
 	outline-offset: 3px;
@@ -987,6 +955,13 @@ html.lpg-bloque body {
 /* -------------------------------------------------------------------------
  * 6. Tablette et mobile
  * ---------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+	.lpg .lpg-hero:not(.lpg-hero--album) h1.lpg-hero__titre {
+		font-size: 50px;
+		line-height: 58px;
+	}
+}
+
 @media (max-width: 1100px) {
 	.lpg .lpg-grille {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1018,10 +993,14 @@ html.lpg-bloque body {
 		padding: 32px 0 48px;
 	}
 
-	.lpg .lpg-hero h1.lpg-hero__titre,
+	.lpg .lpg-hero:not(.lpg-hero--album) h1.lpg-hero__titre {
+		font-size: 40px;
+		line-height: 48px;
+	}
+
 	.lpg .lpg-hero--album h1.lpg-hero__titre {
-		font-size: 36px;
-		line-height: 44px;
+		font-size: 32px;
+		line-height: 40px;
 	}
 
 	.lpg .lpg-hero p.lpg-hero__intro {
@@ -1044,8 +1023,8 @@ html.lpg-bloque body {
 	}
 
 	.lpg h2.lpg-tete__titre {
-		font-size: 26px;
-		line-height: 34px;
+		font-size: 30px;
+		line-height: 38px;
 	}
 
 	.lpg .lpg-grille {
@@ -1116,7 +1095,7 @@ html.lpg-bloque body {
 
 /* Bandeau : les couvertures des derniers albums se succèdent en fondu lent */
 .lpg .lpg-hero__photo--diapo img {
-	transition: opacity 1.6s ease, transform 9s linear;
+	transition: opacity 1.6s ease;
 }
 
 .lpg .lpg-hero__photo--diapo img:not(:first-child) {
@@ -1129,7 +1108,6 @@ html.lpg-bloque body {
 
 .lpg .lpg-hero__photo--diapo.lpg-js img.lpg-visible {
 	opacity: 1;
-	transform: scale(1.06);
 }
 
 .lpg .lpg-hero__photo--diapo::after {
@@ -1355,10 +1333,6 @@ html.lpg-bloque body {
 	transition: transform 0.5s ease;
 }
 
-.lpg a.lpg-une__tuile:hover img {
-	transform: scale(1.05);
-}
-
 .lpg a.lpg-une__tuile:focus-visible {
 	outline: 3px solid var(--lpg-encre);
 	outline-offset: 3px;
@@ -1379,22 +1353,12 @@ html.lpg-bloque body {
 .lpg p.lpg-une__surtitre {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 12px;
 	margin-bottom: 14px;
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 20px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--lpg-encre);
-}
-
-.lpg p.lpg-une__surtitre::before {
-	content: "";
-	width: 24px;
-	height: 2px;
-	background: var(--lpg-sauge);
-	border-radius: 1px;
+	color: var(--lpg-vert);
 }
 
 .lpg .lpg-une__texte .lpg-carte__cat {
@@ -1464,9 +1428,9 @@ html.lpg-bloque body {
 	gap: 10px;
 	min-height: 48px;
 	margin: 0;
-	padding: 0 22px;
+	padding: 0 28px;
 	font-family: var(--lpg-police);
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 600;
 	line-height: 22px;
 	text-decoration: none;
@@ -1480,7 +1444,7 @@ html.lpg-bloque body {
 
 .lpg a.lpg-bouton {
 	color: #fff;
-	background: #1d7a45;                 /* blanc dessus : 5,4:1 */
+	background: #2f7447;                 /* même vert que les autres pages : blanc dessus 5,6:1 */
 	border: 0;
 }
 
@@ -1869,6 +1833,30 @@ html.lpg-bloque body {
 
 	.lpg .lpg-tuile__texte {
 		padding-right: 0;
+	}
+}
+
+/* Téléphone : une ligne qui défile au doigt, les albums restent proches du haut de la page */
+@media (max-width: 767px) {
+	.lpg .lpg-tuiles ul {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: min(78%, 280px);
+		gap: 12px;
+		margin: 0 calc(-1 * var(--lpg-gouttiere));
+		padding: 4px var(--lpg-gouttiere) 28px;
+		overflow-x: auto;
+		scroll-padding-inline: var(--lpg-gouttiere);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+
+	.lpg .lpg-tuiles li {
+		scroll-snap-align: start;
+	}
+
+	.lpg .lpg-tuiles + .lpg-une {
+		padding-top: 24px;
 	}
 }
 

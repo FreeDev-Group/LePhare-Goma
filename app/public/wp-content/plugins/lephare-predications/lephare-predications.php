@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LePhare – Prédications & Ressources
  * Description:       Fiche « Prédication » sur les articles de la catégorie Prédications (slug sermons), shortcode [lephare_predications] pour la page /predications-ressources/ et affichage enrichi de chaque prédication (vidéo, audio, PDF, prédications liées).
- * Version:           1.3.2
+ * Version:           1.4.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            FREEDEV – LePhare/Goma
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LEPHARE_PRED_VERSION   = '1.3.2';
+const LEPHARE_PRED_VERSION   = '1.4.1';
 const LEPHARE_PRED_CATEGORIE = 'sermons';
 
 /* =========================================================================
@@ -1242,7 +1242,6 @@ function lephare_pred_series_html( $brut = array() ) {
 		$url  = add_query_arg( 'lph_serie', rawurlencode( $serie ), $page ) . '#lph-predications';
 		$out .= '<li class="lpp-serie" data-lpp-reveal style="--lpp-delai:' . ( min( (int) $rang, 6 ) * 80 ) . 'ms"><a class="lpp-serie__lien scroll-ignore" href="' . esc_url( $url ) . '">';
 		$out .= '<span class="lpp-serie__couverture">' . ( $couverture ? get_the_post_thumbnail( $couverture, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '' ) . '</span>';
-		$out .= '<span class="lpp-serie__index" aria-hidden="true">' . str_pad( (string) ( $rang + 1 ), 2, '0', STR_PAD_LEFT ) . '</span>';
 		$out .= '<span class="lpp-serie__texte"><span class="lpp-serie__surtitre">Série · ' . $n . ' ' . ( $n > 1 ? 'ressources' : 'ressource' ) . '</span><span class="lpp-serie__nom">' . esc_html( $serie ) . '</span>';
 		$out .= '<span class="lpp-serie__voir" aria-hidden="true">Voir la série <span class="lpp-fleche">→</span></span></span>';
 		$out .= '</a></li>';
@@ -1255,6 +1254,7 @@ add_shortcode( 'lephare_predications_series', 'lephare_pred_series_html' );
 
 /**
  * Chiffres clés (bannière) : nombre de ressources, de séries et d'orateurs, calculés en direct.
+ * Masqués tant qu'il y a moins de 5 ressources (« 1 ressource, 1 série, 1 orateur » n'apporte rien).
  *
  * @return string
  */
@@ -1262,6 +1262,9 @@ function lephare_pred_chiffres_html() {
 	wp_enqueue_style( 'lephare-predications' );
 	if ( ! lephare_pred_categorie_id() ) {
 		return '';
+	}
+	if ( lephare_pred_compter() < 5 ) {
+		return '<span class="lpp-chiffres-vide" hidden></span>';
 	}
 	$chiffres = array(
 		array( lephare_pred_compter(), 'ressource', 'ressources' ),

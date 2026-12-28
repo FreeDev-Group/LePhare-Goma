@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LePhare – Actualités
  * Description:       Rubrique Actualités, sobre et typographique : page /actualites/ (widget Elementor « Actualités » ou shortcode [lephare_actualites]) et gabarit de lecture des articles (hors catégorie Prédications).
- * Version:           3.8.0
+ * Version:           3.9.2
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            FREEDEV – LePhare/Goma
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LEPHARE_ACTU_VERSION = '3.8.0';
+const LEPHARE_ACTU_VERSION = '3.9.2';
 
 /* =========================================================================
  * 1. Outils
@@ -364,8 +364,8 @@ function lephare_actu_schema_page() {
 				'hero_photo'   => array( 'oui', 'Photo en arrière-plan du bandeau', true ),
 				'image_fond'   => array( 'media', 'Photo de fond (vide = photo d’un article récent)', 0, false, array( 'hero_photo' => 'yes' ) ),
 				'hero_collage' => array( 'oui', 'Collage de photos d’articles (grand écran)', true ),
-				'hero_formes'  => array( 'oui', 'Formes décoratives (chevrons, triangles, arc)', true ),
-				'hero_vague'   => array( 'oui', 'Vague blanche en bas du bandeau', true ),
+				'hero_formes'  => array( 'oui', 'Formes décoratives (chevrons, triangles, arc)', false ),
+				'hero_vague'   => array( 'oui', 'Vague blanche en bas du bandeau', false ),
 			),
 		),
 		'rubriques' => array(
@@ -745,7 +745,7 @@ function lephare_actu_entete( $o, $total, $cats, $recent, $page, $photo = 0, $co
 		$out .= '</ul>';
 	}
 	$out .= '</div></div>';
-	// Collage de vraies photos d'articles (décoratif), en cadres inclinés qui flottent doucement. Ordinateur seulement.
+	// Collage de vraies photos d'articles (décoratif), en cadres inclinés. Ordinateur seulement.
 	if ( $collage ) {
 		$out .= '<div class="lpa-hero__collage" aria-hidden="true"><span class="lpa-hero__anneau"></span>';
 		foreach ( array_slice( $collage, 0, 3 ) as $i => $id ) {
@@ -768,9 +768,7 @@ function lephare_actu_entete( $o, $total, $cats, $recent, $page, $photo = 0, $co
 			$out .= '<li class="lpa-rubrique-carte"><span class="lpa-rubrique-carte__icone" aria-hidden="true">' . lephare_actu_icone_cat( $slug ) . '</span>';
 			$out .= '<span class="lpa-rubrique-carte__texte"><a class="lpa-rubrique-carte__lien scroll-ignore" href="' . esc_url( add_query_arg( 'lpa_cat', $slug, $page ) . '#lpa-journal' ) . '">' . esc_html( $t->name ) . '</a>';
 			$out .= '<span class="lpa-rubrique-carte__nb">' . $n . ' ' . esc_html( $n > 1 ? $o['mot_articles'] : $o['mot_article'] ) . '</span>';
-			// Part de la catégorie dans la rubrique (même information que le nombre, en visuel).
-			$part = $total > 0 ? max( 4, min( 100, (int) round( 100 * $n / $total ) ) ) : 0;
-			$out .= '<span class="lpa-rubrique-carte__part" aria-hidden="true"><span style="width:' . $part . '%"></span></span></span>';
+			$out .= '</span>';
 			$out .= '<span class="lpa-rubrique-carte__fleche" aria-hidden="true">' . lephare_actu_picto( 'fleche' ) . '</span></li>';
 		}
 		$out .= '</ul></nav>';
@@ -986,7 +984,7 @@ function lephare_actu_schema_article() {
 				'art_categorie' => array( 'oui', 'Afficher la catégorie (pastille)', true ),
 				'art_parties'   => array( 'oui', 'Afficher le nombre de parties (quand le sommaire est affiché)', true ),
 				'art_mot_parties' => array( 'texte', 'Mot « parties »', 'parties' ),
-				'art_formes'    => array( 'oui', 'Formes décoratives vert doux', true ),
+				'art_formes'    => array( 'oui', 'Formes décoratives vert doux', false ),
 			),
 		),
 		'outils'  => array(
@@ -1030,8 +1028,8 @@ function lephare_actu_schema_article() {
 			'champs' => array(
 				'art_c_bandeau' => array( 'couleur', 'Fond du bandeau', '#071b38' ),
 				'art_c_accent'  => array( 'couleur', 'Vert doux (accents, barre de progression)', '#7fb894' ),
-				'art_c_bouton'  => array( 'couleur', 'Vert des boutons et de l’anneau', '#1d7a45' ),
-				'art_c_fond'    => array( 'couleur', 'Fond de la section « À lire aussi »', '#eef2f6' ),
+				'art_c_bouton'  => array( 'couleur', 'Vert des boutons et de l’anneau', '#2f7447' ),
+				'art_c_fond'    => array( 'couleur', 'Fond de la section « À lire aussi »', '#edeff3' ),
 				'art_animations' => array( 'oui', 'Animations douces (apparition des cartes). Toujours coupées si l’appareil demande moins de mouvement.', true ),
 			),
 		),
@@ -1188,11 +1186,17 @@ function lephare_actu_titres( $html ) {
  */
 function lephare_actu_partage( $url, $titre ) {
 	$icones = array(
-		'whatsapp' => '<path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4A8 8 0 1 1 20 11.6z"/><path d="M9 8.5c.2 2.7 2.8 5.3 5.5 5.6l1.2-1.3-1.8-.9-.8.8a4.2 4.2 0 0 1-2.3-2.3l.8-.8-.9-1.8z"/>',
-		'facebook' => '<path d="M14 8h2.5V4.5H14a3.5 3.5 0 0 0-3.5 3.5v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.5A.5.5 0 0 1 14 8z"/>',
 		'lien'     => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 	);
-	$svg = static function ( $nom ) use ( $icones ) {
+	// Logos officiels. Tracés : Font Awesome Free 5.15 (CC BY 4.0, https://fontawesome.com), déjà fourni avec Elementor.
+	$logos = array(
+		'whatsapp' => array( '0 0 448 512', '#1fa855', 'M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z' ),
+		'facebook' => array( '0 0 512 512', '#0866ff', 'M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z' ),
+	);
+	$svg = static function ( $nom ) use ( $icones, $logos ) {
+		if ( isset( $logos[ $nom ] ) ) {
+			return '<svg viewBox="' . $logos[ $nom ][0] . '" width="20" height="20" style="fill:' . $logos[ $nom ][1] . ';stroke:none" aria-hidden="true" focusable="false"><path d="' . $logos[ $nom ][2] . '"/></svg>';
+		}
 		return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $icones[ $nom ] . '</svg>';
 	};
 	$out = '<div class="lpa-partage lpa-art-partage"><p class="lpa-art-bloc__titre">' . esc_html( lephare_actu_opt( 'art_partage_titre' ) ) . '</p><ul class="lpa-art-partage__liste" role="list">';

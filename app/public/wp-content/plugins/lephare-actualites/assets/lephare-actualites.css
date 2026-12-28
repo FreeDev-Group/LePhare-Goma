@@ -67,7 +67,7 @@
 .lpa-cadre {
 	box-sizing: border-box;
 	width: 100%;
-	max-width: calc(1200px + 2 * var(--lpa-gouttiere));
+	max-width: calc(1242px + 2 * var(--lpa-gouttiere));
 	margin: 0 auto;
 	padding: 0 var(--lpa-gouttiere);
 }
@@ -155,11 +155,7 @@
 	inset: 0;
 }
 
-/* Survol : léger zoom de l'image + titre souligné. Rien d'autre. */
-:is(.lpa-une__article, .lpa-carte__inner):hover img {
-	transform: scale(1.03);
-}
-
+/* Survol : titre souligné. Rien d'autre. */
 .lpa :is(.lpa-une__article, .lpa-carte__inner):hover .lpa-lien-etendu,
 .lpa-article-zone .lpa-carte__inner:hover .lpa-lien-etendu {
 	text-decoration: underline;
@@ -276,7 +272,7 @@
  * 3. À la une : bloc éditorial (photo réelle | texte), bouton vert « Lire l'article »
  * ---------------------------------------------------------------------- */
 .lpa {
-	--lpa-vert-bouton: #1d7a45;     /* vert adouci : texte blanc 5,4:1 (AA) */
+	--lpa-vert-bouton: #2f7447;     /* même vert que les autres pages : texte blanc 5,6:1 (AA) */
 	--lpa-vert-bouton-survol: var(--global-palette11, #13612e);
 }
 
@@ -291,7 +287,7 @@
 	overflow: hidden;
 	background: var(--lpa-doux);
 	border: 1px solid var(--lpa-filet);
-	border-radius: 24px;
+	border-radius: var(--lpa-rayon);
 	box-shadow: var(--lpa-ombre);
 	transition: box-shadow var(--lpa-transition), border-color var(--lpa-transition);
 }
@@ -403,7 +399,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 14px;
-	min-height: 52px;
+	min-height: 48px;
 	padding: 6px 6px 6px 24px;
 	font-size: 16px;
 	font-weight: 600;
@@ -412,7 +408,7 @@
 	text-decoration: none;
 	background: var(--lpa-vert-bouton);
 	border-radius: 999px;
-	box-shadow: 0 10px 22px -12px rgba(19, 97, 46, 0.7);
+	box-shadow: 0 6px 16px rgba(19, 97, 46, 0.22);
 	transition: background-color var(--lpa-transition), box-shadow var(--lpa-transition);
 }
 
@@ -424,8 +420,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 40px;
+	width: 36px;
+	height: 36px;
 	color: var(--lpa-vert-bouton);
 	background: #fff;
 	border-radius: 50%;
@@ -437,7 +433,6 @@
 .lpa a.lpa-bouton:focus-visible {
 	color: #fff;
 	background: var(--lpa-vert-bouton-survol);
-	box-shadow: 0 14px 28px -12px rgba(19, 97, 46, 0.8);
 }
 
 .lpa .lpa-une__article:hover .lpa-bouton__icone,
@@ -673,7 +668,7 @@
 	min-height: 44px;
 	padding: 0 18px;
 	font-size: 15px;
-	font-weight: 500;
+	font-weight: 600;
 	color: var(--lpa-encre);
 	text-decoration: none;
 	white-space: nowrap;
@@ -971,7 +966,7 @@
 }
 
 .lpa-article-zone .site-main {
-	max-width: 1200px;
+	max-width: 1242px;
 	margin: 0 auto;
 }
 
@@ -1073,7 +1068,7 @@
 
 /* Image 16/9 avec légende */
 .lpa-article-zone .lpa-article__image {
-	max-width: 1200px;
+	max-width: 1242px;
 	margin: 48px auto;
 }
 
@@ -1596,37 +1591,24 @@
  *     Couleurs : bleu marine et verts (le vert doux remplace l'orange, à la demande de DieuMerci). Contenu réel uniquement.
  * ====================================================================== */
 .lpa {
-	--lpa-fond-section: #eef2f6;          /* nuance claire du bleu marine, pour les sections alternées */
+	--lpa-fond-section: var(--global-palette8, #edeff3);
 	--lpa-ombre-carte: 0 18px 40px -22px rgba(7, 27, 56, 0.35);
 }
 
-/* Surtitre en pastille (« • Toutes les actualités ») */
+/* Surtitre : texte simple, identique sur les 4 pages */
 .lpa p.lpa-surtitre {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	margin: 0 0 16px;
-	padding: 4px 12px 4px 10px;
-	font-size: 13px;
+	gap: 12px;
+	margin: 0 0 12px;
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 20px;
-	letter-spacing: 0.03em;
 	color: var(--lpa-vert);
-	background: var(--lpa-vert-doux);
-	border-radius: 999px;
-}
-
-.lpa p.lpa-surtitre::before {
-	content: "";
-	width: 6px;
-	height: 6px;
-	background: var(--lpa-sauge);
-	border-radius: 50%;
 }
 
 .lpa p.lpa-surtitre--sombre {
 	color: var(--lpa-sauge);              /* sauge sur bleu marine : 7,5:1 */
-	background: rgba(127, 184, 148, 0.14);
 }
 
 /* ---------- Bandeau ---------- */
@@ -1636,7 +1618,6 @@
 	padding: 72px 0 96px;
 	color: #fff;
 	background-color: var(--lpa-encre);
-	background-image: radial-gradient(circle at 85% 15%, rgba(29, 122, 69, 0.28), transparent 45%), radial-gradient(circle at 10% 110%, rgba(127, 184, 148, 0.16), transparent 40%);
 }
 
 .lpa .lpa-hero:has(+ .lpa-rubriques) {
@@ -1696,23 +1677,21 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	min-height: 52px;
-	padding: 0 26px;
+	min-height: 48px;
+	padding: 0 28px;
 	font-size: 16px;
 	font-weight: 600;
 	line-height: 24px;
-	color: var(--lpa-encre);               /* bleu marine sur sauge : 7,5:1 */
+	color: #fff;                           /* blanc sur vert : 5,6:1 */
 	text-decoration: none;
-	background: var(--lpa-sauge);
+	background: var(--lpa-vert-bouton);
 	border-radius: 999px;
-	box-shadow: 0 12px 26px -14px rgba(127, 184, 148, 0.9);
 	transition: background-color var(--lpa-transition), box-shadow var(--lpa-transition);
 }
 
 .lpa a.lpa-bouton-doux:hover {
-	color: var(--lpa-encre);
-	background: #95c6a7;
-	box-shadow: 0 16px 30px -14px rgba(127, 184, 148, 1);
+	color: #fff;
+	background: var(--lpa-vert-bouton-survol);
 }
 
 .lpa a.lpa-bouton-doux:focus-visible {
@@ -2041,8 +2020,8 @@
 /* ---------- Tablette et mobile ---------- */
 @media (max-width: 1024px) {
 	.lpa .lpa-hero h1.lpa-entete__titre {
-		font-size: 52px;
-		line-height: 60px;
+		font-size: 50px;
+		line-height: 58px;
 	}
 
 	.lpa .lpa-hero__chevron {
@@ -2092,12 +2071,25 @@
 
 	.lpa .lpa-rubriques {
 		margin-top: -72px;
-		margin-bottom: 56px;
+		margin-bottom: 28px;
 	}
 
+	/* Une ligne qui défile au doigt : les articles restent proches du haut de la page */
 	.lpa .lpa-rubriques ul {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: min(78%, 280px);
 		gap: 12px;
+		margin: 0 calc(-1 * var(--lpa-gouttiere));
+		padding: 4px var(--lpa-gouttiere) 28px;
+		overflow-x: auto;
+		scroll-padding-inline: var(--lpa-gouttiere);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+
+	.lpa .lpa-rubriques li {
+		scroll-snap-align: start;
 	}
 
 	.lpa .lpa-rubrique-carte {
@@ -2145,10 +2137,9 @@
 
 /* =========================================================================
  * 12. Page Actualités v3.4 : photo de fond du bandeau, vert doux, touches créatives
- *     – photo réelle de la Médiathèque derrière le bandeau, assombrie, avec un zoom très lent (« respiration ») ;
+ *     – photo réelle de la Médiathèque derrière le bandeau, assombrie ;
  *     – deux chevrons vert doux ;
  *     – pavé « calendrier » sur la photo « À la une » ;
- *     – barre de proportion dans chaque carte de catégorie ;
  *     – apparition douce des blocs au défilement (désactivée si « réduire les animations »).
  * ====================================================================== */
 .lpa .lpa-hero__photo {
@@ -2166,18 +2157,6 @@
 	max-width: none;
 	object-fit: cover;
 	object-position: center 40%;
-	transform-origin: 65% 40%;
-	animation: lpa-respiration 26s ease-in-out infinite alternate;
-}
-
-@keyframes lpa-respiration {
-	from {
-		transform: scale(1);
-	}
-
-	to {
-		transform: scale(1.08);
-	}
 }
 
 /* Voile bleu marine : très dense côté texte (contraste du texte blanc), plus léger à droite pour laisser voir la photo */
@@ -2246,25 +2225,6 @@
 	color: var(--lpa-texte);
 }
 
-/* Barre de proportion dans les cartes de catégories */
-.lpa .lpa-rubrique-carte__part {
-	display: block;
-	width: 140px;
-	max-width: 100%;
-	height: 4px;
-	margin-top: 10px;
-	overflow: hidden;
-	background: #e3e8ee;
-	border-radius: 2px;
-}
-
-.lpa .lpa-rubrique-carte__part span {
-	display: block;
-	height: 100%;
-	background: linear-gradient(90deg, var(--lpa-sauge), var(--lpa-vert-bouton));
-	border-radius: 2px;
-}
-
 .lpa .lpa-rubrique-carte__icone {
 	color: var(--lpa-sauge-pale);
 }
@@ -2318,8 +2278,8 @@
 /* =========================================================================
  * 13. Page Actualités v3.5 : bandeau plus vivant
  *     – grille de points retirée (à la demande de DieuMerci) ;
- *     – collage de 3 vraies photos d'articles en cadres inclinés qui flottent (ordinateur) ;
- *     – anneau vert doux en pointillés qui tourne très lentement derrière le collage ;
+ *     – collage de 3 vraies photos d'articles en cadres inclinés (ordinateur) ;
+ *     – anneau vert doux en pointillés derrière le collage ;
  *     – vague blanche en bas du bandeau ; voile au survol des photos des cartes ;
  *     – compteur d'articles animé (script). Tout s'arrête si « réduire les animations ».
  * ====================================================================== */
@@ -2366,7 +2326,6 @@
 	margin: -160px 0 0 -160px;
 	border: 2px dashed rgba(127, 184, 148, 0.55);
 	border-radius: 50%;
-	animation: lpa-rotation 70s linear infinite;
 }
 
 .lpa .lpa-hero__cadre {
@@ -2378,7 +2337,6 @@
 	border-radius: 20px;
 	box-shadow: 0 32px 60px -26px rgba(0, 0, 0, 0.65);
 	transform: rotate(var(--lpa-r));
-	animation: lpa-flotte 8s ease-in-out infinite;
 }
 
 .lpa .lpa-hero__cadre img,
@@ -2405,7 +2363,6 @@
 	left: 0;
 	width: 220px;
 	height: 190px;
-	animation-delay: -3s;
 }
 
 .lpa .lpa-hero__cadre--3 {
@@ -2415,24 +2372,6 @@
 	height: 140px;
 	border-color: var(--lpa-sauge-pale);
 	border-radius: 50%;
-	animation-delay: -5.5s;
-}
-
-@keyframes lpa-flotte {
-	0%,
-	100% {
-		transform: translateY(0) rotate(var(--lpa-r));
-	}
-
-	50% {
-		transform: translateY(-12px) rotate(var(--lpa-r));
-	}
-}
-
-@keyframes lpa-rotation {
-	to {
-		transform: rotate(360deg);
-	}
 }
 
 /* Voile au survol des photos des cartes (la photo zoome déjà légèrement) */
@@ -2475,9 +2414,9 @@
 	--lpa-sauge: #7fb894;
 	--lpa-sauge-pale: #a9d2b8;
 	--lpa-vert-doux: #e8f2eb;
-	--lpa-vert-bouton: #1d7a45;
+	--lpa-vert-bouton: #2f7447;
 	--lpa-doux: #f5f6f8;
-	--lpa-fond-section: #eef2f6;
+	--lpa-fond-section: var(--global-palette8, #edeff3);
 	--lpa-transition: 0.2s ease;
 }
 
@@ -2516,7 +2455,7 @@
 .lpa-progression span {
 	display: block;
 	height: 100%;
-	background: linear-gradient(90deg, var(--lpa-sauge), var(--lpa-vert-bouton));
+	background: var(--lpa-sauge);
 	transform: scaleX(0);
 	transform-origin: 0 50%;
 }
@@ -2528,7 +2467,6 @@
 	padding: 56px 0 176px;
 	color: #fff;
 	background-color: var(--lpa-encre);
-	background-image: radial-gradient(circle at 88% 8%, rgba(29, 122, 69, 0.32), transparent 45%), radial-gradient(circle at 0% 100%, rgba(127, 184, 148, 0.14), transparent 40%);
 }
 
 .lpa-art:not(:has(.lpa-art-image)) .lpa-art-hero {
@@ -2594,36 +2532,25 @@
 .lpa-art .lpa-art-cat a {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 4px 12px 4px 10px;
-	font-size: 13px;
+	gap: 12px;
+	font-size: 15px;
 	font-weight: 600;
-	line-height: 20px;
-	color: var(--lpa-sauge-pale);          /* sur bleu marine : 10:1 */
+	line-height: 28px;
+	color: var(--lpa-sauge);               /* sur bleu marine : 7,5:1 */
 	text-decoration: none;
-	background: rgba(127, 184, 148, 0.16);
-	border-radius: 999px;
-	transition: background-color var(--lpa-transition);
-}
-
-.lpa-art .lpa-art-cat a::before {
-	content: "";
-	width: 6px;
-	height: 6px;
-	background: var(--lpa-sauge);
-	border-radius: 50%;
 }
 
 .lpa-art .lpa-art-cat a:hover {
-	background: rgba(127, 184, 148, 0.28);
+	text-decoration: underline;
+	text-underline-offset: 4px;
 }
 
 .lpa-art h1.lpa-article__titre {
 	max-width: 860px;
 	margin: 20px 0 0;
-	font-size: 52px;
+	font-size: 48px;
 	font-weight: 600;
-	line-height: 60px;
+	line-height: 56px;
 	letter-spacing: -0.02em;
 	color: #fff;
 }
@@ -2750,8 +2677,6 @@
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 16px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--lpa-texte);
 }
 

@@ -1,5 +1,5 @@
 /*
- * LePhare – Prédications & Ressources – v1.0.0
+ * LePhare – Prédications & Ressources – v1.4.1
  *
  * Met en forme :
  *   - le contenu du shortcode [lephare_predications] (page /predications-ressources/) ;
@@ -7,7 +7,7 @@
  * Design identique à la page Événements (#05) : mêmes jetons, cartes, badges, boutons verts.
  *
  * Couleurs : uniquement la palette globale Kadence (var(--global-paletteN)).
- *   palette1 orange · palette3/4 bleu nuit · palette5/6 gris texte · palette7/8 gris clairs · palette9 blanc · palette11 vert.
+ *   palette3/4 bleu nuit · palette5/6 gris texte · palette7/8 gris clairs · palette9 blanc · palette11 vert.
  * Police : Jost (variables Kadence). Contrastes AA vérifiés (valeurs en commentaire).
  */
 
@@ -93,7 +93,7 @@
 	flex: 0 0 auto;
 	width: 18px;
 	height: 18px;
-	color: var(--global-palette1, #f67d4c);
+	color: var(--global-palette11, #13612e);
 }
 
 .lpp-meta {
@@ -124,17 +124,7 @@
 	font-family: var(--lpp-police);
 	font-size: 0.8125rem;
 	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 	color: var(--global-palette11, #13612e);
-}
-
-.lpp-type::before {
-	content: "";
-	width: 24px;
-	height: 2px;
-	background: currentColor;
-	border-radius: 2px;
 }
 
 /* Titres : casse telle que saisie */
@@ -279,10 +269,6 @@ a.lpp-bouton:hover::after {
 	transition: transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-.lpp-une:hover .lpp-une__media img {
-	transform: scale(1.04);
-}
-
 .lpp-une__contenu {
 	display: flex;
 	flex-direction: column;
@@ -321,8 +307,6 @@ a.lpp-bouton:hover::after {
 	font-family: var(--lpp-police);
 	font-size: 0.75rem;
 	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 	color: var(--global-palette9, #fff);
 	background: var(--lpp-vert);
 	border-radius: 999px;
@@ -386,8 +370,6 @@ a.lpp-bouton:hover::after {
 	font-family: var(--lpp-police);
 	font-size: 0.8125rem;
 	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
 	color: var(--global-palette3, #071b38);
 }
 
@@ -541,8 +523,6 @@ a.lpp-bouton:hover::after {
 	font-family: var(--lpp-police);
 	font-size: 0.75rem;
 	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--global-palette3, #071b38);
 	background: var(--global-palette9, #fff);
 	border-radius: 999px;
@@ -602,10 +582,6 @@ a.lpp-bouton:hover::after {
 
 .lpp-carte__inner:hover .lpp-carte__suite {
 	background: var(--lpp-vert-fonce);
-}
-
-.lpp-carte__inner:hover .lpp-carte__media img {
-	transform: scale(1.05);
 }
 
 .lpp-carte__inner:hover .lpp-fleche {
@@ -896,18 +872,6 @@ a.lpp-bouton--pdf::after {
 	gap: 12px;
 }
 
-.lph-surtitre .elementor-heading-title::before {
-	content: "";
-	width: 32px;
-	height: 2px;
-	background: var(--global-palette1, #f67d4c);
-	border-radius: 2px;
-}
-
-.lph-surtitre--vert .elementor-heading-title::before {
-	background: currentColor;
-}
-
 .elementor-heading-title .lph-accent {
 	color: var(--global-palette11, #13612e);
 }
@@ -923,7 +887,7 @@ a.lpp-bouton--pdf::after {
 .lpp-chiffres {
 	--lpp-police: var(--global-heading-font-family, "Jost"), sans-serif;
 	--lpp-texte: var(--global-body-font-family, "Jost"), sans-serif;
-	--lpp-rayon: 20px;
+	--lpp-rayon: 16px;
 	--lpp-ombre: 0 1px 2px rgba(7, 27, 56, 0.04), 0 8px 24px rgba(7, 27, 56, 0.07);
 	--lpp-ombre-forte: 0 2px 6px rgba(7, 27, 56, 0.06), 0 24px 56px rgba(7, 27, 56, 0.16);
 	--lpp-transition: 0.3s cubic-bezier(0.2, 0.65, 0.3, 1);
@@ -965,19 +929,17 @@ a.lpp-bouton--pdf::after {
 	padding: 0;
 }
 
-/* Pastille « Nouveau » : bleu nuit sur orange (6,5:1) */
+/* Pastille « Nouveau » : blanc sur vert (7,9:1) */
 .lpp-nouveau,
 .single-content .lpp p.lpp-nouveau {
 	display: inline-flex;
 	align-items: center;
 	padding: 4px 10px;
 	font-family: var(--lpp-police);
-	font-size: 0.6875rem;
+	font-size: 0.75rem;
 	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--global-palette3, #071b38);
-	background: var(--global-palette1, #f67d4c);
+	color: var(--global-palette9, #fff);
+	background: var(--global-palette11, #13612e);
 	border-radius: 999px;
 }
 
@@ -989,7 +951,7 @@ a.lpp-bouton--pdf::after {
 	padding: 18px;
 	background: var(--global-palette9, #fff);
 	border: 1px solid var(--global-palette7, #dadde4);
-	border-radius: 22px;
+	border-radius: 16px;
 	box-shadow: var(--lpp-ombre);
 }
 
@@ -1026,7 +988,7 @@ a.lpp-bouton--pdf::after {
 .lpp-barre .lpp-filtres select,
 .single-content .lpp-barre .lpp-filtres input[type="search"],
 .single-content .lpp-barre .lpp-filtres select {
-	min-height: 52px;
+	min-height: 48px;
 	background-color: color-mix(in srgb, var(--global-palette8, #edeff3) 55%, #fff);
 	border-color: transparent;
 	border-radius: 999px;
@@ -1059,8 +1021,8 @@ a.lpp-bouton--pdf::after {
 }
 
 .lpp-barre .lpp-bouton {
-	min-height: 52px;
-	padding: 14px 30px;
+	min-height: 48px;
+	padding: 0 28px;
 }
 
 /* Onglets : contrôle segmenté */
@@ -1144,7 +1106,7 @@ a.lpp-bouton--pdf::after {
 	padding: 14px 24px 14px 14px;
 	background: var(--global-palette9, #fff);
 	border: 1px solid var(--global-palette7, #dadde4);
-	border-radius: 20px;
+	border-radius: 16px;
 	box-shadow: 0 1px 2px rgba(7, 27, 56, 0.04);
 	transition: transform var(--lpp-transition), box-shadow var(--lpp-transition), border-color var(--lpp-transition);
 }
@@ -1170,7 +1132,7 @@ a.lpp-bouton--pdf::after {
 	aspect-ratio: 16 / 10;
 	overflow: hidden;
 	background: linear-gradient(135deg, var(--global-palette3, #071b38), var(--global-palette4, #0e2341));
-	border-radius: 14px;
+	border-radius: 10px;
 }
 
 .lpp-ligne__vignette img,
@@ -1182,6 +1144,7 @@ a.lpp-bouton--pdf::after {
 	height: 100%;
 	max-width: none;
 	object-fit: cover;
+	object-position: 50% 22%; /* portraits : le visage reste entier */
 	transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
@@ -1191,10 +1154,6 @@ a.lpp-bouton--pdf::after {
 	inset: 0;
 	z-index: 1;
 	background: linear-gradient(180deg, rgba(7, 27, 56, 0.05) 30%, rgba(7, 27, 56, 0.55) 100%);
-}
-
-.lpp-ligne__inner:hover .lpp-ligne__vignette img {
-	transform: scale(1.06);
 }
 
 .lpp-ligne__media {
@@ -1245,7 +1204,7 @@ a.lpp-bouton--pdf::after {
 
 .lpp-ligne__mois {
 	margin-top: 4px;
-	font-size: 0.6875rem;
+	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -1272,10 +1231,8 @@ a.lpp-bouton--pdf::after {
 	display: inline-flex;
 	padding: 4px 10px;
 	font-family: var(--lpp-police);
-	font-size: 0.6875rem;
+	font-size: 0.75rem;
 	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 	color: var(--global-palette11, #13612e);
 	background: color-mix(in srgb, var(--global-palette11, #13612e) 10%, #fff);
 	border-radius: 999px;
@@ -1287,7 +1244,7 @@ a.lpp-bouton--pdf::after {
 
 .lpp-ligne__haut .lpp-pastille {
 	padding: 3px 9px 3px 7px;
-	font-size: 0.6875rem;
+	font-size: 0.75rem;
 }
 
 .lpp-ligne__titre,
@@ -1441,37 +1398,9 @@ a.lpp-bouton--pdf::after {
 	}
 }
 
-/* --- Carte « Dernière prédication » : sombre, en pile ------------------ */
+/* --- Carte « Dernière prédication » : sombre -------------------------- */
 .lpp-vedette-pile {
 	position: relative;
-	padding-bottom: 22px;
-}
-
-/* Deux cartes fantômes derrière (décor) */
-.lpp-vedette-pile::before,
-.lpp-vedette-pile::after {
-	content: "";
-	position: absolute;
-	z-index: 0;
-	border-radius: 24px;
-}
-
-.lpp-vedette-pile::before {
-	top: 26px;
-	right: 5%;
-	bottom: 8px;
-	left: 5%;
-	background: color-mix(in srgb, var(--global-palette11, #13612e) 30%, #fff);
-	transform: rotate(-2.5deg);
-}
-
-.lpp-vedette-pile::after {
-	top: 40px;
-	right: 11%;
-	bottom: 0;
-	left: 11%;
-	background: color-mix(in srgb, var(--global-palette3, #071b38) 18%, #fff);
-	transform: rotate(2deg);
 }
 
 /* Fond bleu nuit : texte blanc 17:1 */
@@ -1483,8 +1412,8 @@ a.lpp-bouton--pdf::after {
 	overflow: hidden;
 	color: var(--global-palette9, #fff);
 	background: linear-gradient(160deg, var(--global-palette4, #0e2341) 0%, var(--global-palette3, #071b38) 100%);
-	border-radius: 24px;
-	box-shadow: 0 30px 70px rgba(7, 27, 56, 0.35);
+	border-radius: 16px;
+	box-shadow: var(--lpp-ombre-forte);
 }
 
 .lpp-vedette:has(a.lpp-lien-etendu:focus-visible) {
@@ -1512,6 +1441,7 @@ a.lpp-bouton--pdf::after {
 	height: 100%;
 	max-width: none;
 	object-fit: cover;
+	object-position: 50% 22%; /* portraits : le visage reste entier */
 	transition: transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
@@ -1539,17 +1469,9 @@ a.lpp-bouton--pdf::after {
 	color: var(--global-palette9, #fff);
 	background: var(--lpp-vert);
 	border-radius: 50%;
-	box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.16), 0 0 0 26px rgba(255, 255, 255, 0.07), 0 18px 44px rgba(0, 0, 0, 0.35);
+	box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18);
 	transform: translate(-50%, -50%);
 	transition: transform var(--lpp-transition), box-shadow var(--lpp-transition);
-}
-
-.lpp-vedette:hover .lpp-vedette__lecture {
-	transform: translate(-50%, -50%) scale(1.07);
-}
-
-.lpp-vedette:hover .lpp-vedette__media img {
-	transform: scale(1.04);
 }
 
 .lpp-vedette .lpp-etiquette {
@@ -1579,8 +1501,6 @@ a.lpp-bouton--pdf::after {
 	font-family: var(--lpp-police);
 	font-size: 0.75rem;
 	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 	color: color-mix(in srgb, var(--global-palette11, #13612e) 60%, #fff);
 }
 
@@ -1616,11 +1536,11 @@ a.lpp-bouton--pdf::after {
 	gap: 8px;
 }
 
-/* Icônes orange sur bleu nuit : 6,5:1 */
+/* Icônes vert clair sur bleu nuit : 5,8:1 */
 .lpp-vedette__infos .lpp-icone {
 	width: 16px;
 	height: 16px;
-	color: var(--global-palette1, #f67d4c);
+	color: color-mix(in srgb, var(--global-palette11, #13612e) 60%, #fff);
 }
 
 .lpp-vedette__pied {
@@ -1675,7 +1595,7 @@ a.lpp-bouton--pdf::after {
 	.lpp-vedette__lecture {
 		width: 62px;
 		height: 62px;
-		box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.3);
+		box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18);
 	}
 
 	.lpp-vedette .lpp-etiquette,
@@ -1694,6 +1614,12 @@ a.lpp-bouton--pdf::after {
 	.lpp-vedette__corps {
 		padding: 4px 20px 22px;
 	}
+}
+
+/* Chiffres clés masqués (moins de 5 ressources) : leur cadre Elementor disparaît aussi */
+.e-con:has(> .elementor-widget > .elementor-widget-container > .lpp-chiffres-vide),
+.e-con:has(> .elementor-widget > .lpp-chiffres-vide) {
+	display: none;
 }
 
 /* --- Chiffres clés (bannière) ------------------------------------------ */
@@ -1727,8 +1653,6 @@ a.lpp-bouton--pdf::after {
 .lpp-chiffres__label {
 	font-size: 0.8125rem;
 	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 	color: var(--global-palette5, #374352);
 }
 
@@ -1765,7 +1689,7 @@ a.lpp-bouton--pdf::after {
 	overflow: hidden;
 	color: var(--global-palette9, #fff);
 	background: var(--global-palette3, #071b38);
-	border-radius: 22px;
+	border-radius: 16px;
 	box-shadow: var(--lpp-ombre);
 	text-decoration: none;
 	transition: transform var(--lpp-transition), box-shadow var(--lpp-transition);
@@ -1780,6 +1704,7 @@ a.lpp-bouton--pdf::after {
 	height: 100%;
 	max-width: none;
 	object-fit: cover;
+	object-position: 50% 22%; /* portraits : le visage reste entier */
 	transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
@@ -1789,20 +1714,6 @@ a.lpp-bouton--pdf::after {
 	inset: 0;
 	z-index: 1;
 	background: linear-gradient(0deg, var(--lpp-voile) 0%, var(--lpp-voile) 34%, rgba(7, 27, 56, 0.15) 100%);
-}
-
-/* Numéro décoratif (masqué aux lecteurs d'écran) */
-.lpp-serie__index {
-	position: absolute;
-	top: 18px;
-	right: 22px;
-	z-index: 2;
-	font-family: var(--lpp-police);
-	font-size: 3rem;
-	font-weight: 600;
-	line-height: 1;
-	color: rgba(255, 255, 255, 0.85);
-	text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 
 .lpp-serie__texte {
@@ -1819,8 +1730,6 @@ a.lpp-bouton--pdf::after {
 	font-family: var(--lpp-police);
 	font-size: 0.75rem;
 	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 	color: color-mix(in srgb, var(--global-palette11, #13612e) 60%, #fff); /* 5,8:1 */
 }
 
@@ -1853,10 +1762,6 @@ a.lpp-bouton--pdf::after {
 	transform: translateY(-5px);
 }
 
-.lpp-serie__lien:hover img {
-	transform: scale(1.06);
-}
-
 .lpp-serie__lien:hover .lpp-serie__voir {
 	color: var(--global-palette3, #071b38);
 	background: var(--global-palette9, #fff);
@@ -1876,70 +1781,6 @@ a.lpp-bouton--pdf::after {
 }
 
 /* --- Décors de la page (classes posées dans Elementor) ------------------ */
-/* Bannière : trame de points + halo vert, derrière le contenu */
-.lph-mediatheque-hero {
-	position: relative;
-	overflow: hidden;
-	isolation: isolate;
-}
-
-.lph-mediatheque-hero::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--global-palette3, #071b38) 16%, transparent) 1.2px, transparent 0);
-	background-size: 24px 24px;
-	-webkit-mask-image: linear-gradient(105deg, #000 0%, transparent 55%);
-	mask-image: linear-gradient(105deg, #000 0%, transparent 55%);
-	pointer-events: none;
-}
-
-.lph-mediatheque-hero::after {
-	content: "";
-	position: absolute;
-	top: -180px;
-	right: -160px;
-	z-index: -1;
-	width: 640px;
-	height: 640px;
-	background: radial-gradient(closest-side, color-mix(in srgb, var(--global-palette11, #13612e) 20%, transparent), transparent);
-	border-radius: 50%;
-	pointer-events: none;
-}
-
-/* Bandeau final : panneau avec trame de points */
-.lph-appel-panneau {
-	position: relative;
-	overflow: hidden;
-	isolation: isolate;
-}
-
-.lph-appel-panneau::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.14) 1.2px, transparent 0);
-	background-size: 22px 22px;
-	-webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 60%);
-	mask-image: linear-gradient(270deg, #000 0%, transparent 60%);
-	pointer-events: none;
-}
-
-.lph-appel-panneau::after {
-	content: "";
-	position: absolute;
-	bottom: -220px;
-	left: -120px;
-	z-index: -1;
-	width: 520px;
-	height: 520px;
-	background: radial-gradient(closest-side, color-mix(in srgb, var(--global-palette11, #13612e) 45%, transparent), transparent);
-	border-radius: 50%;
-	pointer-events: none;
-}
-
 /* Mot mis en valeur sur fond sombre : vert clair (5,8:1 sur bleu nuit) */
 .elementor-heading-title .lph-accent--clair {
 	color: color-mix(in srgb, var(--global-palette11, #13612e) 60%, #fff);

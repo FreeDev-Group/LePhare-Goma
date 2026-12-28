@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LePhare – Galerie
  * Description:       Galerie média (#08) : page /galerie/ (widget Elementor « Galerie » ou shortcode [lephare_galerie]), albums classés par catégorie et visionneuse plein écran maison. Un album = un Article de la catégorie « Galerie » (doc #13 d'Aaron : pas de type de contenu personnalisé).
- * Version:           1.2.0
+ * Version:           1.3.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            FREEDEV – LePhare/Goma
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LEPHARE_GAL_VERSION = '1.2.0';
+const LEPHARE_GAL_VERSION = '1.3.1';
 
 /* =========================================================================
  * 1. Catégories et albums
